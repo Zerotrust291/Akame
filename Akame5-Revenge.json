@@ -1,0 +1,118 @@
+{
+  "name": "Akame's killer! / Akame 5",
+  "description": "Dark theme with Akame background and purple accents, converted for Revenge Legacy Themes.",
+  "authors": [
+    {
+      "name": "TereruNaYo",
+      "id": "65141"
+    }
+  ],
+  "spec": 2,
+  "semanticColors": {
+    "HEADER_PRIMARY": [
+      "#F5F0F8"
+    ],
+    "HEADER_SECONDARY": [
+      "#B8AEBE"
+    ],
+    "TEXT_NORMAL": [
+      "#E8E1EC"
+    ],
+    "TEXT_MUTED": [
+      "#A39AA8"
+    ],
+    "TEXT_LINK": [
+      "#D78DEE"
+    ],
+    "INTERACTIVE_NORMAL": [
+      "#C9B5D4"
+    ],
+    "INTERACTIVE_HOVER": [
+      "#E2C4EF"
+    ],
+    "INTERACTIVE_ACTIVE": [
+      "#D78DEE"
+    ],
+    "INTERACTIVE_MUTED": [
+      "#6F6576"
+    ],
+    "BACKGROUND_PRIMARY": [
+      "#0D0B10"
+    ],
+    "BACKGROUND_SECONDARY": [
+      "#17131B"
+    ],
+    "BACKGROUND_SECONDARY_ALT": [
+      "#17131B"
+    ],
+    "BACKGROUND_TERTIARY": [
+      "#0A080C"
+    ],
+    "BACKGROUND_ACCENT": [
+      "#4D3159"
+    ],
+    "BACKGROUND_FLOATING": [
+      "#17131B"
+    ],
+    "BACKGROUND_MOBILE_PRIMARY": [
+      "#0D0B10"
+    ],
+    "BACKGROUND_MOBILE_SECONDARY": [
+      "#17131B"
+    ],
+    "BACKGROUND_NESTED_FLOATING": [
+      "#17131B"
+    ],
+    "BACKGROUND_MESSAGE_HOVER": [
+      "#2A1D30"
+    ],
+    "BACKGROUND_MODIFIER_HOVER": [
+      "#2A1D30"
+    ],
+    "BACKGROUND_MODIFIER_ACTIVE": [
+      "#4D3159"
+    ],
+    "BACKGROUND_MODIFIER_SELECTED": [
+      "#4D3159"
+    ],
+    "BACKGROUND_MODIFIER_ACCENT": [
+      "#33283A"
+    ],
+    "CHANNELTEXTAREA_BACKGROUND": [
+      "#17131B"
+    ],
+    "CHANNELS_DEFAULT": [
+      "#D78DEE"
+    ],
+    "CHAT_BACKGROUND": [
+      "#0D0B10"
+    ],
+    "KEYBOARD": [
+      "#17131B"
+    ]
+  },
+  "rawColors": {
+    "PRIMARY_100": "#F5E8FA",
+    "PRIMARY_200": "#E2C4EF",
+    "PRIMARY_300": "#D78DEE",
+    "PRIMARY_360": "#D78DEE",
+    "PRIMARY_400": "#B66ACF",
+    "PRIMARY_500": "#8B4DA3",
+    "PRIMARY_600": "#4D3159",
+    "PRIMARY_630": "#33283A",
+    "PRIMARY_660": "#241B29",
+    "PRIMARY_700": "#17131B",
+    "PRIMARY_800": "#0D0B10",
+    "BRAND_260": "#E2C4EF",
+    "BRAND_360": "#D78DEE",
+    "BRAND_500": "#D78DEE",
+    "BRAND_560": "#B66ACF",
+    "WHITE_500": "#F5F0F8"
+  },
+  "background": {
+    "blur": 0,
+    "url": "https://vsthemes.org/uploads/posts/2021-07/1626710774_598858.webp",
+    "alpha": 0.05,
+    "color": "#0D0B10"
+  }
+}
