@@ -25,9 +25,7 @@
       "#FF00FF"
     ],
     "TEXT_MUTED": [
-      "#A39AA8",
-      "#A39AA8",
-      "#A39AA8"
+      "#B8AEBE"
     ],
     "TEXT_LINK": [
       "#D78DEE"
@@ -156,6 +154,27 @@
     ],
     "HOME_BACKGROUND": [
       "#0D0B10"
+    ],
+    "TEXT_DEFAULT": [
+      "#D78DEE"
+    ],
+    "TEXT_STRONG": [
+      "#D78DEE"
+    ],
+    "TEXT_SUBTLE": [
+      "#B8AEBE"
+    ],
+    "MOBILE_TEXT_HEADING_PRIMARY": [
+      "#D78DEE"
+    ],
+    "INTERACTIVE_TEXT_DEFAULT": [
+      "#D78DEE"
+    ],
+    "INTERACTIVE_TEXT_ACTIVE": [
+      "#D78DEE"
+    ],
+    "INTERACTIVE_ICON_DEFAULT": [
+      "#D78DEE"
     ]
   },
   "rawColors": {
