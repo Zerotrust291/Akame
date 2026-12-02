@@ -1,0 +1,222 @@
+{
+  "name": "Akame's killer! / Akame 5",
+  "description": "Akame background with purple and red accents for Revenge (spec 2).",
+  "authors": [
+    {
+      "name": "TereruNaYo",
+      "id": "65141"
+    }
+  ],
+  "spec": 2,
+  "semanticColors": {
+    "TEXT_DEFAULT": [
+      "#F1E7F4"
+    ],
+    "TEXT_STRONG": [
+      "#F1E7F4"
+    ],
+    "TEXT_NORMAL": [
+      "#F1E7F4"
+    ],
+    "TEXT_PRIMARY": [
+      "#F1E7F4"
+    ],
+    "TEXT_SUBTLE": [
+      "#C9A9D6"
+    ],
+    "TEXT_SECONDARY": [
+      "#C9A9D6"
+    ],
+    "HEADER_SECONDARY": [
+      "#C9A9D6"
+    ],
+    "TEXT_MUTED": [
+      "#9C7FA8"
+    ],
+    "TEXT_LINK": [
+      "#FF5C73"
+    ],
+    "TEXT_FEEDBACK_CRITICAL": [
+      "#FF5C73"
+    ],
+    "TEXT_STATUS_DND": [
+      "#E5233F"
+    ],
+    "MOBILE_TEXT_HEADING_PRIMARY": [
+      "#E2A6EC"
+    ],
+    "HEADER_PRIMARY": [
+      "#E2A6EC"
+    ],
+    "REDESIGN_CHANNEL_NAME_TEXT": [
+      "#C84BD6"
+    ],
+    "CHANNELS_DEFAULT": [
+      "#C84BD6"
+    ],
+    "INTERACTIVE_TEXT_DEFAULT": [
+      "#C84BD6"
+    ],
+    "INTERACTIVE_NORMAL": [
+      "#C84BD6"
+    ],
+    "REDESIGN_CHANNEL_CATEGORY_NAME_TEXT": [
+      "#FF5C73"
+    ],
+    "INTERACTIVE_TEXT_ACTIVE": [
+      "#FF5C73"
+    ],
+    "INTERACTIVE_ACTIVE": [
+      "#FF5C73"
+    ],
+    "INTERACTIVE_HOVER": [
+      "#FF5C73"
+    ],
+    "CHANNEL_ICON": [
+      "#C84BD6"
+    ],
+    "INTERACTIVE_ICON_DEFAULT": [
+      "#C84BD6"
+    ],
+    "REDESIGN_INPUT_CONTROL_SELECTED": [
+      "#C84BD6"
+    ],
+    "THREAD_CHANNEL_SPINE": [
+      "#991121"
+    ],
+    "BORDER_MUTED": [
+      "#991121"
+    ],
+    "BORDER_SUBTLE": [
+      "#991121"
+    ],
+    "BORDER_STRONG": [
+      "#991121"
+    ],
+    "INTERACTIVE_MUTED": [
+      "#5E2A6B"
+    ],
+    "BACKGROUND_BASE_LOW": [
+      "transparent"
+    ],
+    "BACKGROUND_BASE_LOWER": [
+      "#000000"
+    ],
+    "BACKGROUND_BASE_LOWEST": [
+      "#000000"
+    ],
+    "BACKGROUND_SURFACE_HIGH": [
+      "#000000"
+    ],
+    "BACKGROUND_FLOATING": [
+      "#000000"
+    ],
+    "BACKGROUND_SCRIM": [
+      "#000000"
+    ],
+    "BACKGROUND_ACCENT": [
+      "#000000"
+    ],
+    "INTERACTIVE_BACKGROUND_ACTIVE": [
+      "#000000"
+    ],
+    "PANEL_BG": [
+      "#000000"
+    ],
+    "CHAT_BACKGROUND": [
+      "#000000"
+    ],
+    "CARD_BACKGROUND_DEFAULT": [
+      "#000000"
+    ],
+    "CARD_SECONDARY_BG": [
+      "#000000"
+    ],
+    "BG_SURFACE_OVERLAY_TMP": [
+      "#000000"
+    ],
+    "BG_SURFACE_RAISED": [
+      "#000000"
+    ],
+    "EMBED_BACKGROUND": [
+      "#000000"
+    ],
+    "INPUT_BACKGROUND_DEFAULT": [
+      "#000000"
+    ],
+    "MOBILE_EXPRESSION_PICKER_BACKGROUND_DEFAULT": [
+      "#000000"
+    ],
+    "ANDROID_NAVIGATION_SCRIM_BACKGROUND": [
+      "#000000"
+    ],
+    "REDESIGN_CHAT_INPUT_BACKGROUND": [
+      "#000000"
+    ],
+    "REDESIGN_BUTTON_TERTIARY_BACKGROUND": [
+      "#000000"
+    ],
+    "BACKGROUND_MOD_MUTED": [
+      "#1A1A1A"
+    ],
+    "BACKGROUND_MOD_STRONG": [
+      "#2D0333"
+    ],
+    "MESSAGE_MENTIONED_BACKGROUND_DEFAULT": [
+      "#2D0333"
+    ],
+    "REDESIGN_BUTTON_SECONDARY_BACKGROUND": [
+      "#2D0333"
+    ],
+    "REDESIGN_BUTTON_SECONDARY_BORDER": [
+      "#2D0333"
+    ],
+    "REDESIGN_INPUT_CONTROL_ACTIVE_BG": [
+      "#2D0333"
+    ]
+  },
+  "rawColors": {
+    "PLUM_1": "#F1E7F4",
+    "PLUM_3": "#E2A6EC",
+    "PLUM_6": "#C84BD6",
+    "PLUM_9": "#9B2FB0",
+    "PLUM_10": "#7B0A8A",
+    "PLUM_11": "#000000",
+    "PLUM_13": "#000000",
+    "PLUM_14": "#2D0333",
+    "PLUM_15": "#2D0333",
+    "PLUM_16": "#C84BD6",
+    "PLUM_17": "#000000",
+    "PLUM_18": "#000000",
+    "PLUM_19": "#000000",
+    "PLUM_20": "#000000",
+    "PLUM_22": "#000000",
+    "PLUM_23": "#000000",
+    "PLUM_24": "#000000",
+    "PRIMARY_230": "#C84BD6",
+    "PRIMARY_300": "#C84BD6",
+    "PRIMARY_400": "#C84BD6",
+    "PRIMARY_500": "#C84BD6",
+    "PRIMARY_660": "#000000",
+    "PRIMARY_700": "#000000",
+    "PRIMARY_800": "#000000",
+    "BRAND_260": "#FF5C73",
+    "BRAND_360": "#E5233F",
+    "BRAND_500": "#E5233F",
+    "BRAND_560": "#991121",
+    "GREEN_360": "#C84BD6",
+    "GREEN_430": "#C84BD6",
+    "GREEN_460": "#7B0A8A",
+    "RED_400": "#E5233F",
+    "RED_430": "#B3162F",
+    "RED_460": "#991121",
+    "BLUE_345": "#C84BD6",
+    "WHITE_500": "#F1E7F4",
+    "BLACK_500": "#000000"
+  },
+  "background": {
+    "blur": 0,
+    "url": "https://raw.githubusercontent.com/Zerotrust291/Akame/main/assets/akame-background.webp",
+    "alpha": 0.5
+  }
+}
