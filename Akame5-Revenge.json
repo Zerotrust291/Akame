@@ -129,6 +129,33 @@
       "#17131B",
       "#17131B",
       "#17131B"
+    ],
+    "TEXT_PRIMARY": [
+      "#E8E1EC"
+    ],
+    "TEXT_SECONDARY": [
+      "#B8AEBE"
+    ],
+    "REDESIGN_CHANNEL_NAME_TEXT": [
+      "#D78DEE"
+    ],
+    "REDESIGN_CHANNEL_CATEGORY_NAME_TEXT": [
+      "#D78DEE"
+    ],
+    "CHANNEL_ICON": [
+      "#D78DEE"
+    ],
+    "BG_BASE_PRIMARY": [
+      "#0D0B10"
+    ],
+    "BG_BASE_SECONDARY": [
+      "#17131B"
+    ],
+    "BG_BASE_TERTIARY": [
+      "#0A080C"
+    ],
+    "HOME_BACKGROUND": [
+      "#0D0B10"
     ]
   },
   "rawColors": {
