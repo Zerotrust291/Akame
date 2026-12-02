@@ -1,0 +1,7 @@
+{
+  "name": "Akame Background",
+  "description": "Menampilkan gambar Akame di belakang panel yang dipilih (channel list). Kerangka eksperimen.",
+  "authors": [{ "name": "Zerotrust291" }],
+  "main": "index.js",
+  "hash": "1"
+}
