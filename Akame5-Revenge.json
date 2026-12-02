@@ -10,9 +10,9 @@
   "spec": 2,
   "semanticColors": {
     "HEADER_PRIMARY": [
-      "#F5F0F8",
-      "#F5F0F8",
-      "#F5F0F8"
+      "#FF00FF",
+      "#FF00FF",
+      "#FF00FF"
     ],
     "HEADER_SECONDARY": [
       "#B8AEBE",
@@ -20,9 +20,9 @@
       "#B8AEBE"
     ],
     "TEXT_NORMAL": [
-      "#E8E1EC",
-      "#E8E1EC",
-      "#E8E1EC"
+      "#FF00FF",
+      "#FF00FF",
+      "#FF00FF"
     ],
     "TEXT_MUTED": [
       "#A39AA8",
@@ -116,7 +116,9 @@
       "#17131B"
     ],
     "CHANNELS_DEFAULT": [
-      "#D78DEE"
+      "#FF00FF",
+      "#FF00FF",
+      "#FF00FF"
     ],
     "CHAT_BACKGROUND": [
       "#0D0B10",
@@ -145,7 +147,7 @@
     "BRAND_360": "#D78DEE",
     "BRAND_500": "#D78DEE",
     "BRAND_560": "#B66ACF",
-    "WHITE_500": "#F5F0F8"
+    "WHITE_500": "#FF00FF"
   },
   "background": {
     "blur": 0,
