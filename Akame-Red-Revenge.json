@@ -1,0 +1,239 @@
+{
+  "name": "Akame's killer! / Akame Red Revenge",
+  "description": "Dark Akame background with crimson and pink accents, adapted for Revenge Legacy Themes.",
+  "authors": [
+    {
+      "name": "TereruNaYo",
+      "id": "65141"
+    }
+  ],
+  "spec": 2,
+  "semanticColors": {
+    "HEADER_PRIMARY": [
+      "#F5E9EE",
+      "#F5E9EE",
+      "#F5E9EE"
+    ],
+    "HEADER_SECONDARY": [
+      "#BFAAB2",
+      "#BFAAB2",
+      "#BFAAB2"
+    ],
+    "TEXT_NORMAL": [
+      "#F0E5EA",
+      "#F0E5EA",
+      "#F0E5EA"
+    ],
+    "TEXT_MUTED": [
+      "#A58D97"
+    ],
+    "TEXT_LINK": [
+      "#FF6688"
+    ],
+    "INTERACTIVE_NORMAL": [
+      "#D7B7C2"
+    ],
+    "INTERACTIVE_HOVER": [
+      "#FF9BB0"
+    ],
+    "INTERACTIVE_ACTIVE": [
+      "#FF6688"
+    ],
+    "INTERACTIVE_MUTED": [
+      "#70515C",
+      "#70515C",
+      "#70515C"
+    ],
+    "BACKGROUND_PRIMARY": [
+      "#10090D",
+      "#10090D",
+      "#10090D"
+    ],
+    "BACKGROUND_SECONDARY": [
+      "#1A0D13",
+      "#1A0D13",
+      "#1A0D13"
+    ],
+    "BACKGROUND_SECONDARY_ALT": [
+      "#1A0D13",
+      "#1A0D13",
+      "#1A0D13"
+    ],
+    "BACKGROUND_TERTIARY": [
+      "#0B0609",
+      "#0B0609",
+      "#0B0609"
+    ],
+    "BACKGROUND_ACCENT": [
+      "#74243B"
+    ],
+    "BACKGROUND_FLOATING": [
+      "#1A0D13",
+      "#1A0D13",
+      "#1A0D13"
+    ],
+    "BACKGROUND_MOBILE_PRIMARY": [
+      "#10090D",
+      "#10090D",
+      "#10090D"
+    ],
+    "BACKGROUND_MOBILE_SECONDARY": [
+      "#1A0D13",
+      "#1A0D13",
+      "#1A0D13"
+    ],
+    "BACKGROUND_NESTED_FLOATING": [
+      "#1A0D13",
+      "#1A0D13",
+      "#1A0D13"
+    ],
+    "BACKGROUND_MESSAGE_HOVER": [
+      "#32121E",
+      "#32121E",
+      "#32121E"
+    ],
+    "BACKGROUND_MODIFIER_HOVER": [
+      "#32121E",
+      "#32121E",
+      "#32121E"
+    ],
+    "BACKGROUND_MODIFIER_ACTIVE": [
+      "#74243B"
+    ],
+    "BACKGROUND_MODIFIER_SELECTED": [
+      "#74243B"
+    ],
+    "BACKGROUND_MODIFIER_ACCENT": [
+      "#3D1A27",
+      "#3D1A27",
+      "#3D1A27"
+    ],
+    "CHANNELTEXTAREA_BACKGROUND": [
+      "#1A0D13",
+      "#1A0D13",
+      "#1A0D13"
+    ],
+    "CHANNELS_DEFAULT": [
+      "#D8BFC8",
+      "#D8BFC8",
+      "#D8BFC8"
+    ],
+    "CHAT_BACKGROUND": [
+      "#10090D",
+      "#10090D",
+      "#10090D"
+    ],
+    "KEYBOARD": [
+      "#1A0D13",
+      "#1A0D13",
+      "#1A0D13"
+    ],
+    "TEXT_PRIMARY": [
+      "#F0E5EA"
+    ],
+    "TEXT_SECONDARY": [
+      "#BFAAB2"
+    ],
+    "REDESIGN_CHANNEL_NAME_TEXT": [
+      "#FF6688"
+    ],
+    "REDESIGN_CHANNEL_CATEGORY_NAME_TEXT": [
+      "#FF9BB0"
+    ],
+    "CHANNEL_ICON": [
+      "#FF6688"
+    ],
+    "BG_BASE_PRIMARY": [
+      "#10090D"
+    ],
+    "BG_BASE_SECONDARY": [
+      "#1A0D13"
+    ],
+    "BG_BASE_TERTIARY": [
+      "#0B0609"
+    ],
+    "HOME_BACKGROUND": [
+      "#10090D"
+    ],
+    "TEXT_DEFAULT": [
+      "#F0E5EA"
+    ],
+    "TEXT_STRONG": [
+      "#FFF1F5"
+    ],
+    "TEXT_SUBTLE": [
+      "#BFAAB2"
+    ],
+    "MOBILE_TEXT_HEADING_PRIMARY": [
+      "#FFF1F5"
+    ],
+    "INTERACTIVE_TEXT_DEFAULT": [
+      "#FF6688"
+    ],
+    "INTERACTIVE_TEXT_ACTIVE": [
+      "#FF9BB0"
+    ],
+    "INTERACTIVE_ICON_DEFAULT": [
+      "#FF6688"
+    ],
+    "TEXT_FEEDBACK_CRITICAL": [
+      "#FF6688"
+    ],
+    "TEXT_STATUS_DND": [
+      "#FF6688"
+    ],
+    "THREAD_CHANNEL_SPINE": [
+      "#FF6688"
+    ]
+  },
+  "rawColors": {
+    "PRIMARY_100": "#FFF0F4",
+    "PRIMARY_200": "#FFD0DC",
+    "PRIMARY_230": "#FF9BB0",
+    "PRIMARY_300": "#FF6688",
+    "PRIMARY_360": "#F04468",
+    "PRIMARY_400": "#E52E56",
+    "PRIMARY_500": "#C91F48",
+    "PRIMARY_600": "#74243B",
+    "PRIMARY_630": "#3D1A27",
+    "PRIMARY_660": "#160A0F",
+    "PRIMARY_700": "#0B0609",
+    "PRIMARY_800": "#050305",
+    "BRAND_260": "#FF9BB0",
+    "BRAND_360": "#FF6688",
+    "BRAND_500": "#E52E56",
+    "BRAND_560": "#C91F48",
+    "WHITE_500": "#FFF1F5",
+    "PLUM_1": "#FFF0F4",
+    "PLUM_3": "#FFD0DC",
+    "PLUM_6": "#FF9BB0",
+    "PLUM_9": "#FF6688",
+    "PLUM_10": "#E52E56",
+    "PLUM_11": "#160A0F",
+    "PLUM_13": "#0B0609",
+    "PLUM_14": "#74243B",
+    "PLUM_15": "#3D1A27",
+    "PLUM_16": "#C91F48",
+    "PLUM_17": "#10090D",
+    "PLUM_18": "#1A0D13",
+    "PLUM_19": "#160A0F",
+    "PLUM_20": "#0B0609",
+    "PLUM_22": "#050305",
+    "PLUM_23": "#160A0F",
+    "PLUM_24": "#1A0D13",
+    "GREEN_360": "#FF6688",
+    "GREEN_430": "#E52E56",
+    "GREEN_460": "#C91F48",
+    "RED_400": "#FF6688",
+    "RED_430": "#E52E56",
+    "RED_460": "#C91F48",
+    "BLUE_345": "#FF9BB0",
+    "BLACK_500": "#050305"
+  },
+  "background": {
+    "blur": 0,
+    "url": "https://raw.githubusercontent.com/Zerotrust291/Akame/main/assets/akame-background.webp",
+    "alpha": 0.5,
+    "color": "#10090D"
+  }
+}
