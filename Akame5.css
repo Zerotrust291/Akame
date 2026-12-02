@@ -12,10 +12,10 @@
     --transparencycolor: 0,0,0;
     --transparencyalpha: 0.05;
     --messagetransparency: 0.35;
-    --guildchanneltransparency: 0.2;
+    --guildchanneltransparency: 0;
     --memberlistransparency: 0.2;
     --accentcolor: 215,141,238;
-    --background: url("https://vsthemes.org/uploads/posts/2021-07/1626710774_598858.webp");
+    --background: url("https://raw.githubusercontent.com/Zerotrust291/Akame/main/assets/2014-07-14-660777.jpeg");
     --backdrop: rgba(0,0,0,0.2);
     --backgroundblur: 0px;
     --popoutblur: 0px;
