@@ -25,10 +25,10 @@
       "#FF00FF"
     ],
     "TEXT_MUTED": [
-      "#B8AEBE"
+      "#7b0a8a"
     ],
     "TEXT_LINK": [
-      "#D78DEE"
+      "#b30ba7"
     ],
     "INTERACTIVE_NORMAL": [
       "#C9B5D4"
@@ -135,13 +135,13 @@
       "#B8AEBE"
     ],
     "REDESIGN_CHANNEL_NAME_TEXT": [
-      "#D78DEE"
+      "#b30ba7"
     ],
     "REDESIGN_CHANNEL_CATEGORY_NAME_TEXT": [
       "#D78DEE"
     ],
     "CHANNEL_ICON": [
-      "#D78DEE"
+      "#b30ba7"
     ],
     "BG_BASE_PRIMARY": [
       "#0D0B10"
@@ -156,25 +156,34 @@
       "#0D0B10"
     ],
     "TEXT_DEFAULT": [
-      "#D78DEE"
+      "#b30ba7"
     ],
     "TEXT_STRONG": [
-      "#D78DEE"
+      "#b30ba7"
     ],
     "TEXT_SUBTLE": [
-      "#B8AEBE"
+      "#b30ba7"
     ],
     "MOBILE_TEXT_HEADING_PRIMARY": [
-      "#D78DEE"
+      "#b30ba7"
     ],
     "INTERACTIVE_TEXT_DEFAULT": [
-      "#D78DEE"
+      "#b30ba7"
     ],
     "INTERACTIVE_TEXT_ACTIVE": [
-      "#D78DEE"
+      "#7a0975"
     ],
     "INTERACTIVE_ICON_DEFAULT": [
       "#D78DEE"
+    ],
+    "TEXT_FEEDBACK_CRITICAL": [
+      "#7b0a8a"
+    ],
+    "TEXT_STATUS_DND": [
+      "#7b0a8a"
+    ],
+    "THREAD_CHANNEL_SPINE": [
+      "#b30ba7"
     ]
   },
   "rawColors": {
