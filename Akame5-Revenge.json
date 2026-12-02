@@ -10,84 +10,138 @@
   "spec": 2,
   "semanticColors": {
     "HEADER_PRIMARY": [
+      "#F5F0F8",
+      "#F5F0F8",
       "#F5F0F8"
     ],
     "HEADER_SECONDARY": [
+      "#B8AEBE",
+      "#B8AEBE",
       "#B8AEBE"
     ],
     "TEXT_NORMAL": [
+      "#E8E1EC",
+      "#E8E1EC",
       "#E8E1EC"
     ],
     "TEXT_MUTED": [
+      "#A39AA8",
+      "#A39AA8",
       "#A39AA8"
     ],
     "TEXT_LINK": [
+      "#D78DEE",
+      "#D78DEE",
       "#D78DEE"
     ],
     "INTERACTIVE_NORMAL": [
+      "#C9B5D4",
+      "#C9B5D4",
       "#C9B5D4"
     ],
     "INTERACTIVE_HOVER": [
+      "#E2C4EF",
+      "#E2C4EF",
       "#E2C4EF"
     ],
     "INTERACTIVE_ACTIVE": [
+      "#D78DEE",
+      "#D78DEE",
       "#D78DEE"
     ],
     "INTERACTIVE_MUTED": [
+      "#6F6576",
+      "#6F6576",
       "#6F6576"
     ],
     "BACKGROUND_PRIMARY": [
+      "#0D0B10",
+      "#0D0B10",
       "#0D0B10"
     ],
     "BACKGROUND_SECONDARY": [
+      "#17131B",
+      "#17131B",
       "#17131B"
     ],
     "BACKGROUND_SECONDARY_ALT": [
+      "#17131B",
+      "#17131B",
       "#17131B"
     ],
     "BACKGROUND_TERTIARY": [
+      "#0A080C",
+      "#0A080C",
       "#0A080C"
     ],
     "BACKGROUND_ACCENT": [
+      "#4D3159",
+      "#4D3159",
       "#4D3159"
     ],
     "BACKGROUND_FLOATING": [
+      "#17131B",
+      "#17131B",
       "#17131B"
     ],
     "BACKGROUND_MOBILE_PRIMARY": [
+      "#0D0B10",
+      "#0D0B10",
       "#0D0B10"
     ],
     "BACKGROUND_MOBILE_SECONDARY": [
+      "#17131B",
+      "#17131B",
       "#17131B"
     ],
     "BACKGROUND_NESTED_FLOATING": [
+      "#17131B",
+      "#17131B",
       "#17131B"
     ],
     "BACKGROUND_MESSAGE_HOVER": [
+      "#2A1D30",
+      "#2A1D30",
       "#2A1D30"
     ],
     "BACKGROUND_MODIFIER_HOVER": [
+      "#2A1D30",
+      "#2A1D30",
       "#2A1D30"
     ],
     "BACKGROUND_MODIFIER_ACTIVE": [
+      "#4D3159",
+      "#4D3159",
       "#4D3159"
     ],
     "BACKGROUND_MODIFIER_SELECTED": [
+      "#4D3159",
+      "#4D3159",
       "#4D3159"
     ],
     "BACKGROUND_MODIFIER_ACCENT": [
+      "#33283A",
+      "#33283A",
       "#33283A"
     ],
     "CHANNELTEXTAREA_BACKGROUND": [
+      "#17131B",
+      "#17131B",
       "#17131B"
     ],
     "CHANNELS_DEFAULT": [
+      "#D78DEE",
+      "#D78DEE",
       "#D78DEE"
     ],
     "CHAT_BACKGROUND": [
+      "#0D0B10",
+      "#0D0B10",
       "#0D0B10"
     ],
     "KEYBOARD": [
+      "#17131B",
+      "#17131B",
       "#17131B"
     ]
   },
@@ -111,8 +165,8 @@
   },
   "background": {
     "blur": 0,
-    "url": "https://vsthemes.org/uploads/posts/2021-07/1626710774_598858.webp",
-    "alpha": 0.05,
+    "url": "https://raw.githubusercontent.com/Zerotrust291/Akame/main/assets/akame-background.webp",
+    "alpha": 0.4,
     "color": "#0D0B10"
   }
 }
