@@ -4,7 +4,7 @@
     "https://raw.githubusercontent.com/Zerotrust291/Akame/main/assets/2014-07-14-660777.jpeg";
   const VIDEO_URL =
     "https://raw.githubusercontent.com/Zerotrust291/Akame/main/plugin/AkameBackground/assets/bg-video.mp4";
-  const OVERLAY = "rgba(0,0,0,0.45)"; // lapisan gelap agar teks terbaca
+  const OVERLAY = "rgba(0,0,0,0)"; // lapisan gelap agar teks terbaca
   const CANDIDATES = [
     "ChannelListFastList",
     "ChannelListPanelBackdrop",
