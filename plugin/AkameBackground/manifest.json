@@ -1,7 +1,7 @@
 {
   "name": "Akame Background",
-  "description": "Menampilkan gambar Akame di belakang channel list dan layar Settings (pilih lewat pengaturan plugin).",
+  "description": "Menampilkan gambar Akame di belakang panel yang dipilih (channel list). Latar gambar atau video (eksperimen).",
   "authors": [{ "name": "Zerotrust291" }],
   "main": "index.js",
-  "hash": "7"
+  "hash": "5"
 }
