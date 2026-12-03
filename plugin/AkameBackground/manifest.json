@@ -3,5 +3,5 @@
   "description": "Menampilkan gambar Akame di belakang panel yang dipilih (channel list). Latar gambar atau video (eksperimen).",
   "authors": [{ "name": "Zerotrust291" }],
   "main": "index.js",
-  "hash": "4"
+  "hash": "5"
 }

@@ -12,7 +12,7 @@
     "GuildChannelsList",
     "ChannelList",
   ];
-  const PROBE = /channel|guild|sidebar|categor|thread|list|video|media|player/i;
+  const PROBE = /channel|guild|sidebar|categor|thread|list|video|media|player|exo|playback|stream|clip/i;
   // ======================
 
   const { before } = vendetta.patcher;
@@ -109,18 +109,25 @@
       if (!type || typeof type === "string") return;
       const props = args[1];
       if (props && (props.__akameSkip || props.__akameVid)) return;
-      const name = nameOf(type);
+      // Deteksi berdasarkan props: komponen pemutar video biasanya menerima
+      // salah satu dari paused/repeat/controls/onProgress bersama source/uri.
+      const looksVideo =
+        !!props &&
+        typeof props === "object" &&
+        ("paused" in props || "repeat" in props || "controls" in props || "onProgress" in props) &&
+        ("source" in props || "uri" in props);
+      let name = nameOf(type);
+      if (!name && looksVideo) name = "anon-video";
       if (!name) return;
       if (name === getTarget()) {
         args[0] = wrap(type, name);
         return;
       }
-      if (PROBE.test(name)) {
-        if (!seen.has(name) && seen.size < 400) seen.add(name);
-        if (/video/i.test(name)) {
-          videoComps[name] = type;
-          videoProps[name] = Object.keys(props || {}).join(", ");
-        }
+      if ((PROBE.test(name) || looksVideo) && !seen.has(name) && seen.size < 400) seen.add(name);
+      if (looksVideo || /video/i.test(name)) {
+        const k = looksVideo && !/video/i.test(name) ? name + " (props)" : name;
+        videoComps[k] = type;
+        videoProps[k] = Object.keys(props || {}).join(", ");
       }
     } catch (e) {
       console.log("[AkameBG] error", e);
@@ -152,6 +159,10 @@
   const Settings = () => {
     const [, force] = React.useState(0);
     const rerender = () => force((n) => n + 1);
+    React.useEffect(() => {
+      const i = setInterval(() => force((n) => n + 1), 1500);
+      return () => clearInterval(i);
+    }, []);
     const t = getTarget();
     const m = getMode();
     const s = getSource();
@@ -180,10 +191,10 @@
         { style: { color: "#9C7FA8", marginBottom: 8 } },
         vids.length
           ? "Pilih satu untuk dipakai memutar video:"
-          : "Belum ada. Buka/putar sebuah video di chat Discord, lalu kembali ke halaman ini."
+          : "Belum ada. Setelah Discord dibuka ulang, putar sebuah video di chat (ketuk file video) lalu kembali ke halaman ini. Daftar diperbarui otomatis."
       ),
       ...vids.map((v) => Btn(v + "  [" + (videoProps[v] || "-") + "]", vn === v, () => { store.videoName = v; rerender(); })),
-      Head("Semua komponen terdeteksi"),
+      Head("Semua komponen terdeteksi (" + seen.size + ")"),
       React.createElement(
         RN.Text,
         { selectable: true, style: { color: "#9C7FA8" } },
