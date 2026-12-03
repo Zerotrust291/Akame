@@ -2,17 +2,23 @@
   // ===== PENGATURAN =====
   const IMAGE_URL =
     "https://raw.githubusercontent.com/Zerotrust291/Akame/main/assets/2014-07-14-660777.jpeg";
-  const VIDEO_URL =
-    "https://raw.githubusercontent.com/Zerotrust291/Akame/main/plugin/AkameBackground/assets/bg-video.mp4";
-  const OVERLAY = "rgba(0,0,0,0)"; // lapisan gelap agar teks terbaca
+  // Komponen yang bisa diberi latar. Pilih lewat halaman pengaturan plugin.
   const CANDIDATES = [
-    "ChannelListFastList",
+    "ChannelListFastList", // daftar channel (terbukti jalan, mode wrap)
     "ChannelListPanelBackdrop",
     "GuildChannels",
     "GuildChannelsList",
     "ChannelList",
+    "SearchableSettingsList", // layar Settings (BELUM diuji)
+    "SettingsList", // layar Settings (BELUM diuji)
   ];
-  const PROBE = /channel|guild|sidebar|categor|thread|list|video|media|player|exo|playback|stream|clip/i;
+  const OVERLAYS = [
+    ["Ringan (0.30)", 0.3],
+    ["Sedang (0.45)", 0.45],
+    ["Gelap (0.60)", 0.6],
+    ["Sangat gelap (0.75)", 0.75],
+  ];
+  const PROBE = /channel|guild|sidebar|categor|thread|list|setting|profile|account/i;
   // ======================
 
   const { before } = vendetta.patcher;
@@ -20,16 +26,18 @@
   const { React, ReactNative: RN } = vendetta.metro.common;
 
   const store = (vendetta.plugin && vendetta.plugin.storage) || {};
-  const getTarget = () => store.target || ""; // kosong = mati (aman)
-  const getMode = () => store.mode || "replace"; // "replace" | "wrap"
-  const getSource = () => store.source || "image"; // "image" | "video"
-  const getVideoName = () => store.videoName || "";
+  const getTargets = () => {
+    const t = store.targets || {};
+    const out = Object.keys(t).filter((k) => t[k]);
+    if (store.target && !out.includes(store.target)) out.push(store.target); // versi lama
+    return out;
+  };
+  const getMode = () => "wrap"; // mode replace dihapus: menyembunyikan seluruh isi layar
+  const getOverlay = () => (typeof store.overlay === "number" ? store.overlay : 0.45);
 
   const seen = new Set();
   const wrapped = new Map();
   const unpatches = [];
-  const videoComps = {}; // komponen video yang BENAR-BENAR pernah dirender Discord
-  const videoProps = {}; // nama prop yang dipakai Discord pada komponen itu
 
   const nameOf = (t) =>
     t &&
@@ -38,66 +46,25 @@
       (t.type && (t.type.displayName || t.type.name)) ||
       (t.render && (t.render.displayName || t.render.name)));
 
-  // Jika video gagal dirender (error JS), tampilkan gambar saja
-  class Boundary extends React.Component {
-    constructor(p) {
-      super(p);
-      this.state = { failed: false };
-    }
-    static getDerivedStateFromError() {
-      return { failed: true };
-    }
-    componentDidCatch(e) {
-      console.log("[AkameBG] video gagal", e);
-    }
-    render() {
-      return this.state.failed ? null : this.props.children;
-    }
-  }
-
-  const Layers = (children) => {
-    const V = getSource() === "video" ? videoComps[getVideoName()] : null;
-    const fill = RN.StyleSheet.absoluteFill;
-    return React.createElement(
+  const Layers = (children) =>
+    React.createElement(
       RN.ImageBackground,
       {
         source: { uri: IMAGE_URL },
-        style: getMode() === "replace" ? fill : { flex: 1 },
+        style: { flex: 1 },
         resizeMode: "cover",
       },
-      V
-        ? React.createElement(
-            Boundary,
-            null,
-            React.createElement(V, {
-              __akameVid: true,
-              source: { uri: VIDEO_URL },
-              style: fill,
-              resizeMode: "cover",
-              repeat: true,
-              loop: true,
-              muted: true,
-              volume: 0,
-              paused: false,
-              playInBackground: false,
-              playWhenInactive: false,
-            })
-          )
-        : null,
       React.createElement(
         RN.View,
-        { style: { flex: 1, backgroundColor: OVERLAY } },
+        { style: { flex: 1, backgroundColor: "rgba(0,0,0," + getOverlay() + ")" } },
         children
       )
     );
-  };
 
   function wrap(Orig, name) {
     if (wrapped.has(Orig)) return wrapped.get(Orig);
     const W = (props) =>
-      getMode() === "replace"
-        ? Layers(null)
-        : Layers(React.createElement(Orig, { ...props, __akameSkip: true }));
+      Layers(React.createElement(Orig, { ...props, __akameSkip: true }));
     W.displayName = "AkameBG(" + name + ")";
     wrapped.set(Orig, W);
     return W;
@@ -107,27 +74,13 @@
     try {
       const type = args[0];
       if (!type || typeof type === "string") return;
-      const props = args[1];
-      if (props && (props.__akameSkip || props.__akameVid)) return;
-      // Deteksi berdasarkan props: komponen pemutar video biasanya menerima
-      // salah satu dari paused/repeat/controls/onProgress bersama source/uri.
-      const looksVideo =
-        !!props &&
-        typeof props === "object" &&
-        ("paused" in props || "repeat" in props || "controls" in props || "onProgress" in props) &&
-        ("source" in props || "uri" in props);
-      let name = nameOf(type);
-      if (!name && looksVideo) name = "anon-video";
+      if (args[1] && args[1].__akameSkip) return;
+      const name = nameOf(type);
       if (!name) return;
-      if (name === getTarget()) {
+      if (getTargets().includes(name)) {
         args[0] = wrap(type, name);
-        return;
-      }
-      if ((PROBE.test(name) || looksVideo) && !seen.has(name) && seen.size < 400) seen.add(name);
-      if (looksVideo || /video/i.test(name)) {
-        const k = looksVideo && !/video/i.test(name) ? name + " (props)" : name;
-        videoComps[k] = type;
-        videoProps[k] = Object.keys(props || {}).join(", ");
+      } else if (PROBE.test(name) && !seen.has(name) && seen.size < 400) {
+        seen.add(name);
       }
     } catch (e) {
       console.log("[AkameBG] error", e);
@@ -163,37 +116,27 @@
       const i = setInterval(() => force((n) => n + 1), 1500);
       return () => clearInterval(i);
     }, []);
-    const t = getTarget();
-    const m = getMode();
-    const s = getSource();
-    const vn = getVideoName();
-    const vids = Object.keys(videoComps).sort();
+    const on = getTargets();
+    const toggle = (c) => {
+      const t = { ...(store.targets || {}) };
+      t[c] = !on.includes(c);
+      if (store.target === c) store.target = "";
+      store.targets = t;
+      rerender();
+    };
     return React.createElement(
       RN.ScrollView,
       { style: { flex: 1 }, contentContainerStyle: { padding: 16 } },
       React.createElement(
         RN.Text,
         { style: { color: "#fff" } },
-        "Perubahan berlaku setelah Discord ditutup paksa dan dibuka lagi. Pilih 'Mati' untuk menonaktifkan."
+        "Ketuk untuk menyalakan/mematikan tiap komponen (boleh lebih dari satu). Perubahan berlaku setelah Discord ditutup paksa dan dibuka lagi."
       ),
-      Head("Target komponen"),
-      Btn("Mati (tidak ada target)", t === "", () => { store.target = ""; rerender(); }),
-      ...CANDIDATES.map((c) => Btn(c, t === c, () => { store.target = c; rerender(); })),
-      Head("Mode"),
-      Btn("replace (ganti komponen dengan latar)", m === "replace", () => { store.mode = "replace"; rerender(); }),
-      Btn("wrap (latar di belakang komponen)", m === "wrap", () => { store.mode = "wrap"; rerender(); }),
-      Head("Sumber latar"),
-      Btn("Gambar (aman)", s === "image", () => { store.source = "image"; rerender(); }),
-      Btn("Video (eksperimen)", s === "video", () => { store.source = "video"; rerender(); }),
-      Head("Komponen video yang terdeteksi"),
-      React.createElement(
-        RN.Text,
-        { style: { color: "#9C7FA8", marginBottom: 8 } },
-        vids.length
-          ? "Pilih satu untuk dipakai memutar video:"
-          : "Belum ada. Setelah Discord dibuka ulang, putar sebuah video di chat (ketuk file video) lalu kembali ke halaman ini. Daftar diperbarui otomatis."
-      ),
-      ...vids.map((v) => Btn(v + "  [" + (videoProps[v] || "-") + "]", vn === v, () => { store.videoName = v; rerender(); })),
+      Head("Komponen yang diberi latar"),
+      ...CANDIDATES.map((c) => Btn((on.includes(c) ? "ON  " : "OFF ") + c, on.includes(c), () => toggle(c))),
+      Btn("Matikan semua", on.length === 0, () => { store.targets = {}; store.target = ""; rerender(); }),
+      Head("Kegelapan lapisan di atas gambar"),
+      ...OVERLAYS.map(([l, v]) => Btn(l, getOverlay() === v, () => { store.overlay = v; rerender(); })),
       Head("Semua komponen terdeteksi (" + seen.size + ")"),
       React.createElement(
         RN.Text,
