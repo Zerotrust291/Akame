@@ -39,6 +39,7 @@
   const getVideoUrl = () => normUrl(store.videoUrl) || DEFAULT_VIDEO_URL;
   const videoOn = () => store.video === true; // video hanya untuk layar Settings
   const soundOn = () => store.sound !== false; // suara menyala bila video aktif
+  const labelsOn = () => store.labels === true;
   const getOverlay = () => (typeof store.overlay === "number" ? store.overlay : 0.45);
   const getTargets = () => {
     const t = store.targets || {};
@@ -176,7 +177,17 @@
         RN.View,
         { style: { flex: 1, backgroundColor: "rgba(0,0,0," + getOverlay() + ")" } },
         children
-      )
+      ),
+      labelsOn()
+        ? React.createElement(
+            RN.Text,
+            {
+              pointerEvents: "none",
+              style: { position: "absolute", top: 0, left: 0, zIndex: 99, backgroundColor: "#E5233F", color: "#fff", fontSize: 10, paddingHorizontal: 4 },
+            },
+            String(name || "")
+          )
+        : null
     );
   };
 
@@ -270,6 +281,10 @@
       store.targets = t;
       rerender();
     };
+    const others = Array.from(seen)
+      .filter((n) => !CANDIDATES.includes(n) && /list|chat|dm|message|home|friend|panel|screen|container|stack/i.test(n))
+      .sort()
+      .slice(0, 40);
     const vids = Object.keys(videoComps).filter((k) => !isImageName(k)).sort();
     const vn = store.videoName || "";
     return React.createElement(
@@ -294,13 +309,16 @@
       ...CANDIDATES.map((c) => Btn((on.includes(c) ? "ON  " : "OFF ") + c, on.includes(c), () => toggle(c))),
       Btn("Matikan semua", on.length === 0, () => { store.targets = {}; store.target = ""; rerender(); }),
 
-      Head("Komponen lain yang terdeteksi (ketuk untuk ON/OFF)"),
-      Note("Buka layar yang ingin diberi gambar (mis. tab Messages), lalu kembali ke sini. Nama baru muncul di bawah."),
-      ...Array.from(seen)
-        .filter((n) => !CANDIDATES.includes(n) && /list|chat|dm|message|home|friend|panel|screen|container|stack/i.test(n))
-        .sort()
-        .slice(0, 40)
-        .map((c) => Btn((on.includes(c) ? "ON  " : "OFF ") + c, on.includes(c), () => toggle(c))),
+      Head("Cari komponen sebuah layar"),
+      Note("1) Nyalakan label. 2) Nyalakan komponen di daftar bawah. 3) Tutup paksa Discord, buka layar yang dicari (mis. tab Messages). Label merah di pojok kiri atas menunjukkan nama komponen yang menutupi area itu."),
+      Btn(labelsOn() ? "Label nama komponen: ON" : "Label nama komponen: OFF", labelsOn(), () => { store.labels = !labelsOn(); rerender(); }),
+      Btn("Nyalakan SEMUA komponen di daftar bawah (uji)", false, () => {
+        const t = { ...(store.targets || {}) };
+        others.forEach((n) => { t[n] = true; });
+        store.targets = t;
+        rerender();
+      }),
+      ...others.map((c) => Btn((on.includes(c) ? "ON  " : "OFF ") + c, on.includes(c), () => toggle(c))),
 
       Head("URL gambar"),
       Field("URL gambar", store.imageUrl || DEFAULT_IMAGE_URL, (v) => { store.imageUrl = v; }),

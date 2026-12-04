@@ -3,5 +3,5 @@
   "description": "Menampilkan gambar Akame di belakang channel list dan layar Settings; video opsional di layar Settings (pilih lewat pengaturan plugin).",
   "authors": [{ "name": "Zerotrust291" }],
   "main": "index.js",
-  "hash": "12"
+  "hash": "13"
 }
