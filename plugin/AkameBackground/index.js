@@ -12,6 +12,7 @@
     "ChannelList",
     "SearchableSettingsList", // layar Settings (terbukti jalan untuk gambar)
     "SettingsList",
+    "DCDChatList", // daftar DM / layar Messages (BELUM diuji)
   ];
   const OVERLAYS = [
     ["Ringan (0.30)", 0.3],
@@ -19,7 +20,7 @@
     ["Gelap (0.60)", 0.6],
     ["Sangat gelap (0.75)", 0.75],
   ];
-  const PROBE = /channel|guild|sidebar|categor|thread|list|setting|profile|account|video|player|media/i;
+  const PROBE = /channel|guild|sidebar|categor|thread|list|setting|profile|account|video|player|media|chat|dm|message|home|friend|panel|screen|container|stack/i;
   // ========================================================================
 
   const { before } = vendetta.patcher;
@@ -79,6 +80,9 @@
     ';var p=v.play();if(p&&p.catch)p.catch(function(){});</script></body></html>';
   const isImageName = (n) => /image/i.test(n || "");
   const getEngine = () => store.engine || "component"; // "component" | "webview"
+
+  const hits = {};
+  let imgStatus = "belum diuji";
 
   const seen = new Set();
   const wrapped = new Map();
@@ -178,7 +182,10 @@
 
   function wrap(Orig, name) {
     if (wrapped.has(Orig)) return wrapped.get(Orig);
-    const W = (props) => Layers(React.createElement(Orig, { ...props, __akameSkip: true }), name);
+    const W = (props) => {
+      hits[name] = (hits[name] || 0) + 1;
+      return Layers(React.createElement(Orig, { ...props, __akameSkip: true }), name);
+    };
     W.displayName = "AkameBG(" + name + ")";
     wrapped.set(Orig, W);
     return W;
@@ -269,9 +276,31 @@
       RN.ScrollView,
       { style: { flex: 1 }, keyboardShouldPersistTaps: "handled", contentContainerStyle: { padding: 16 } },
       Note("Perubahan berlaku setelah Discord ditutup paksa dan dibuka lagi."),
+      Head("Diagnostik"),
+      React.createElement(RN.Image, {
+        key: "probeimg",
+        source: { uri: getImageUrl() },
+        style: { width: 72, height: 72, borderRadius: 8, marginBottom: 8, backgroundColor: "#2b2b33" },
+        onLoad: () => { imgStatus = "BERHASIL dimuat"; },
+        onError: (e) => { imgStatus = "GAGAL dimuat: " + ((e && e.nativeEvent && e.nativeEvent.error) || "tanpa keterangan"); },
+      }),
+      Note("Gambar: " + imgStatus),
+      Note("URL gambar aktif: " + getImageUrl()),
+      ...(on.length
+        ? on.map((n) => Note((hits[n] ? "OK  " : "0x  ") + n + " dibungkus " + (hits[n] || 0) + " kali sesi ini"))
+        : [Note("Tidak ada komponen yang ON.")]),
+      Note("Buka layar yang bersangkutan (mis. daftar channel sebuah server), lalu kembali ke halaman ini. Angka 0 berarti komponen itu tidak tertangkap."),
       Head("Komponen yang diberi latar"),
       ...CANDIDATES.map((c) => Btn((on.includes(c) ? "ON  " : "OFF ") + c, on.includes(c), () => toggle(c))),
       Btn("Matikan semua", on.length === 0, () => { store.targets = {}; store.target = ""; rerender(); }),
+
+      Head("Komponen lain yang terdeteksi (ketuk untuk ON/OFF)"),
+      Note("Buka layar yang ingin diberi gambar (mis. tab Messages), lalu kembali ke sini. Nama baru muncul di bawah."),
+      ...Array.from(seen)
+        .filter((n) => !CANDIDATES.includes(n) && /list|chat|dm|message|home|friend|panel|screen|container|stack/i.test(n))
+        .sort()
+        .slice(0, 40)
+        .map((c) => Btn((on.includes(c) ? "ON  " : "OFF ") + c, on.includes(c), () => toggle(c))),
 
       Head("URL gambar"),
       Field("URL gambar", store.imageUrl || DEFAULT_IMAGE_URL, (v) => { store.imageUrl = v; }),
