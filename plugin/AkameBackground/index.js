@@ -3,7 +3,7 @@
   const DEFAULT_IMAGE_URL =
     "https://raw.githubusercontent.com/Zerotrust291/Akame/main/assets/2014-07-14-660777.jpeg";
   const DEFAULT_VIDEO_URL =
-    "https://drive.google.com/file/d/1Ga_XxLnehGRkiCpj2GE0bNW3keKR5kMs/view?usp=drivesdk";
+    "https://raw.githubusercontent.com/Zerotrust291/Akame/main/plugin/AkameBackground/assets/bg-video-audio.mp4";
   const CANDIDATES = [
     "ChannelListFastList", // daftar channel (terbukti jalan)
     "ChannelListPanelBackdrop",
