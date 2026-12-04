@@ -46,6 +46,40 @@
     return out;
   };
 
+  const mt = vendetta.metro;
+  const lookups = {};
+  let webViewComp = null;
+  let webViewTried = false;
+  const findWebView = (force) => {
+    if (webViewComp) return webViewComp;
+    if (webViewTried && !force) return null;
+    webViewTried = true;
+    const tries = [
+      ["findByName('WebView')", () => mt.findByName && mt.findByName("WebView")],
+      ["findByProps('WebView')", () => { const m = mt.findByProps && mt.findByProps("WebView"); return m && (m.WebView || m.default); }],
+      ["findByDisplayName('WebView')", () => mt.findByDisplayName && mt.findByDisplayName("WebView")],
+    ];
+    for (const [label, fn] of tries) {
+      try {
+        let r = fn();
+        if (r && r.default && (typeof r.default === "function" || typeof r.default === "object")) r = r.default;
+        lookups[label] = r ? typeof r : "tidak ketemu";
+        if (r && (typeof r === "function" || typeof r === "object")) { webViewComp = r; break; }
+      } catch (e) {
+        lookups[label] = "error";
+      }
+    }
+    return webViewComp;
+  };
+  const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const videoHtml = (url, snd) =>
+    '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:fixed;left:0;top:0;width:100%;height:100%;object-fit:cover}</style></head><body><video id="v" src="' +
+    esc(url) + '" autoplay loop playsinline ' + (snd ? "" : "muted") +
+    '></video><script>var v=document.getElementById("v");v.muted=' + (snd ? "false" : "true") +
+    ';var p=v.play();if(p&&p.catch)p.catch(function(){});</script></body></html>';
+  const isImageName = (n) => /image/i.test(n || "");
+  const getEngine = () => store.engine || "component"; // "component" | "webview"
+
   const seen = new Set();
   const wrapped = new Map();
   const unpatches = [];
@@ -78,14 +112,39 @@
   }
 
   const Layers = (children, name) => {
-    const V = videoOn() && /settings/i.test(name || "") ? videoComps[store.videoName || ""] : null;
     const fill = RN.StyleSheet.absoluteFill;
     const snd = soundOn();
-    return React.createElement(
-      RN.ImageBackground,
-      { source: { uri: getImageUrl() }, style: { flex: 1 }, resizeMode: "cover" },
-      V
-        ? React.createElement(
+    let videoEl = null;
+    if (videoOn() && /settings/i.test(name || "")) {
+      if (getEngine() === "webview") {
+        const WV = findWebView();
+        if (WV) {
+          videoEl = React.createElement(
+            Boundary,
+            null,
+            React.createElement(
+              RN.View,
+              { style: fill, pointerEvents: "none" },
+              React.createElement(WV, {
+                __akameVid: true,
+                source: { html: videoHtml(getVideoUrl(), snd), baseUrl: "https://localhost/" },
+                style: [{ flex: 1 }, { backgroundColor: "transparent" }],
+                originWhitelist: ["*"],
+                javaScriptEnabled: true,
+                mediaPlaybackRequiresUserAction: false,
+                allowsInlineMediaPlayback: true,
+                scrollEnabled: false,
+                bounces: false,
+                mixedContentMode: "always",
+              })
+            )
+          );
+        }
+      } else {
+        const vn = store.videoName || "";
+        const V = !isImageName(vn) ? videoComps[vn] : null;
+        if (V) {
+          videoEl = React.createElement(
             Boundary,
             null,
             React.createElement(V, {
@@ -101,8 +160,14 @@
               playInBackground: false,
               playWhenInactive: false,
             })
-          )
-        : null,
+          );
+        }
+      }
+    }
+    return React.createElement(
+      RN.ImageBackground,
+      { source: { uri: getImageUrl() }, style: { flex: 1 }, resizeMode: "cover" },
+      videoEl,
       React.createElement(
         RN.View,
         { style: { flex: 1, backgroundColor: "rgba(0,0,0," + getOverlay() + ")" } },
@@ -128,7 +193,7 @@
       const looksVideo =
         !!props &&
         typeof props === "object" &&
-        ("paused" in props || "repeat" in props || "controls" in props || "onProgress" in props) &&
+        ("repeat" in props || "controls" in props || "onProgress" in props || "onEnd" in props) &&
         ("source" in props || "uri" in props);
       let name = nameOf(type);
       if (!name && looksVideo) name = "anon-video";
@@ -138,7 +203,7 @@
         return;
       }
       if ((PROBE.test(name) || looksVideo) && !seen.has(name) && seen.size < 400) seen.add(name);
-      if (looksVideo || /video/i.test(name)) {
+      if ((looksVideo || /video/i.test(name)) && !isImageName(name)) {
         const k = looksVideo && !/video/i.test(name) ? name + " (props)" : name;
         videoComps[k] = type;
         videoProps[k] = Object.keys(props || {}).join(", ");
@@ -198,7 +263,7 @@
       store.targets = t;
       rerender();
     };
-    const vids = Object.keys(videoComps).sort();
+    const vids = Object.keys(videoComps).filter((k) => !isImageName(k)).sort();
     const vn = store.videoName || "";
     return React.createElement(
       RN.ScrollView,
@@ -213,11 +278,20 @@
       Btn("Pulihkan URL gambar bawaan", false, () => { store.imageUrl = ""; fieldKey++; rerender(); }),
 
       Head("Video di layar Settings (eksperimen)"),
-      Note("Video hanya dipasang di komponen yang namanya mengandung 'Settings', di atas gambar. Gambar tetap jadi cadangan."),
+      Note("Video hanya dipasang di komponen yang namanya mengandung 'Settings', di atas gambar. Gambar tetap jadi cadangan. Video hanya tampil bila mesin pemutar tersedia."),
       Btn(videoOn() ? "Video: ON" : "Video: OFF", videoOn(), () => { store.video = !videoOn(); rerender(); }),
       Btn(soundOn() ? "Suara: ON" : "Suara: OFF (dibisukan)", soundOn(), () => { store.sound = !soundOn(); rerender(); }),
       Field("URL video (mp4 langsung)", store.videoUrl || DEFAULT_VIDEO_URL, (v) => { store.videoUrl = v; }),
       Btn("Pulihkan URL video bawaan", false, () => { store.videoUrl = ""; fieldKey++; rerender(); }),
+      Head("Mesin pemutar video"),
+      Btn("Komponen video Discord (belum ada yang terdeteksi)", getEngine() === "component", () => { store.engine = "component"; rerender(); }),
+      Btn("WebView (memutar video HTML5) - eksperimen", getEngine() === "webview", () => { store.engine = "webview"; rerender(); }),
+      Btn("Cari WebView sekarang", false, () => { findWebView(true); rerender(); }),
+      Note(
+        "Hasil pencarian WebView: " +
+          (webViewComp ? "DITEMUKAN. " : webViewTried ? "tidak ditemukan. " : "belum dicari. ") +
+          Object.keys(lookups).map((k) => k + " = " + lookups[k]).join("; ")
+      ),
       Head("Komponen video yang terdeteksi"),
       Note(
         vids.length
